@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\ArTransactionController;
+
+Route::redirect('/', '/ar-transactions');
+Route::resource('ar-transactions', ArTransactionController::class);
