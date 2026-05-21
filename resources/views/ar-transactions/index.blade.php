@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full bg-slate-50 dark:bg-slate-950">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
@@ -97,26 +97,33 @@
     </style>
 </head>
 
-<body class="h-full text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
-    <div class="min-h-screen flex flex-col pb-12">
+<body class="min-h-screen text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
+    <div class="flex flex-col h-screen">
         <!-- Main Navbar -->
-        <nav class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-            <div class="max-w-[1800px] mx-auto px-8 xl:px-12">
+        <nav class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 h-16 flex-shrink-0">
+            <div class="max-w-full px-8 xl:px-12">
                 <div class="flex items-center justify-between h-16">
-                    <!-- Logo / Brand -->
-                    <div class="flex items-center gap-2.5">
-                        <div
-                            class="flex items-center justify-center w-10 h-10 rounded-xl overflow-hidden bg-slate-900 shadow-sm">
-                            <img src="{{ asset('build/assets/suzuki-icon.jpeg') }}" alt="Suzuki Icon"
-                                class="w-full h-full object-cover">
-                        </div>
-                        <div>
-                            <span
-                                class="text-base font-extrabold font-display text-slate-900 dark:text-white tracking-tight">AR
-                                SERVICE</span>
-                            <span
-                                class="block text-[10px] text-slate-500 dark:text-slate-400 font-medium -mt-1 tracking-wider uppercase">Piutang
-                                Konsumen</span>
+                    <!-- Sidebar Toggle + Logo / Brand -->
+                    <div class="flex items-center gap-4">
+                        <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" title="Toggle Sidebar">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                        <div class="flex items-center gap-2.5">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-xl overflow-hidden bg-slate-900 shadow-sm">
+                                <img src="{{ asset('assets/suzuki-icon.jpeg') }}" alt="Suzuki Icon"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <span
+                                    class="text-base font-extrabold font-display text-slate-900 dark:text-white tracking-tight">AR
+                                    SERVICE</span>
+                                <span
+                                    class="block text-[10px] text-slate-500 dark:text-slate-400 font-medium -mt-1 tracking-wider uppercase">Piutang
+                                    Konsumen</span>
+                            </div>
                         </div>
                     </div>
 
@@ -146,8 +153,68 @@
             </div>
         </nav>
 
-        <!-- Main Wrapper Container -->
-        <main class="max-w-[1800px] mx-auto px-8 xl:px-12 mt-10 flex-grow w-full space-y-10">
+        <!-- Sidebar + Main Content Wrapper -->
+        <div class="flex flex-1 overflow-hidden">
+            <!-- Sidebar Backdrop Mobile -->
+            <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/50 z-20 lg:hidden" onclick="toggleSidebar()"></div>
+
+            <!-- Sidebar -->
+            <aside id="sidebar" class="fixed lg:static left-0 top-16 lg:top-0 h-[calc(100vh-4rem)] w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto z-30 lg:z-0 -translate-x-full lg:translate-x-0 transition-transform duration-300 flex-shrink-0">
+                <nav class="p-6 space-y-2">
+                    <!-- Dashboard -->
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors group">
+                        <svg class="w-5 h-5 text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9m-9 16l4-4m0 0l4 4m-4-4V5"></path>
+                        </svg>
+                        <span class="font-semibold text-sm whitespace-nowrap">Dashboard</span>
+                    </a>
+
+                    <!-- BP (Bill Payment) -->
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors group">
+                        <svg class="w-5 h-5 text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="font-semibold text-sm whitespace-nowrap">BP</span>
+                    </a>
+
+                    <!-- GR (Goods Receipt) with Dropdown -->
+                    <div class="group">
+                        <button onclick="toggleGrDropdown()" class="w-full flex items-center gap-3 px-4 py-3 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors">
+                            <svg class="w-5 h-5 text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="font-semibold text-sm flex-1 whitespace-nowrap">GR</span>
+                            <svg id="grDropdownIcon" class="w-4 h-4 text-slate-500 transform transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div id="grDropdown" class="hidden pl-4 space-y-1 mt-1">
+                            <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400 flex-shrink-0"></span>
+                                <span class="whitespace-nowrap">CINERE</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400 flex-shrink-0"></span>
+                                <span class="whitespace-nowrap">JATIASIH</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400 flex-shrink-0"></span>
+                                <span class="whitespace-nowrap">CIANJUR</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400 flex-shrink-0"></span>
+                                <span class="whitespace-nowrap">CIAWI</span>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto">
+                <div class="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
             <!-- Title Section -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
@@ -431,7 +498,9 @@
                     </div>
                 @endif
             </div>
-        </main>
+                </div>
+            </main>
+        </div>
     </div>
 
     <!-- Modals & Toasts Component Imports -->
@@ -528,6 +597,22 @@
                 document.getElementById('sunIcon').classList.add('hidden');
                 document.getElementById('moonIcon').classList.remove('hidden');
             }
+        }
+
+        // Toggle Sidebar Visibility on Mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            sidebar.classList.toggle('-translate-x-full');
+            backdrop.classList.toggle('hidden');
+        }
+
+        // Toggle GR Dropdown Menu
+        function toggleGrDropdown() {
+            const dropdown = document.getElementById('grDropdown');
+            const icon = document.getElementById('grDropdownIcon');
+            dropdown.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
         }
 
         // Live Clock Widget Refresh
@@ -886,6 +971,16 @@
         window.addEventListener('DOMContentLoaded', () => {
             bindPaginationEvents();
             calculateDifference();
+
+            // Close sidebar when a link is clicked on mobile
+            const sidebarLinks = document.querySelectorAll('#sidebar a');
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 1024) {
+                        document.getElementById('sidebar').classList.add('-translate-x-full');
+                    }
+                });
+            });
         });
     </script>
 </body>
